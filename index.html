@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAISO | Loja de variedades japonesas</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #fff5f8;
+            color: #4a353d;
+        }
+
+        #topo {
+            background-color: #ff6b9d;
+            color: white;
+            padding: 18px 30px;
+            box-shadow: 0 3px 12px rgba(255, 107, 157, 0.25);
+        }
+
+        .navbar {
+            max-width: 1150px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            background-color: white;
+            color: #ff4785;
+            padding: 6px 16px;
+            border-radius: 18px;
+        }
+
+        .menu {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .menu a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: bold;
+            padding: 6px 12px;
+            border-radius: 15px;
+            transition: background-color 0.2s;
+        }
+
+        .menu a:hover {
+            background-color: #ff8fb5;
+        }
+
+        .banner {
+            background-color: #ff8fb5;
+            background-image: linear-gradient(120deg, rgba(255, 107, 157, 0.85), rgba(255, 158, 194, 0.80)),
+                url("bannerdaiso.jpg");
+            background-size: cover;
+            background-position: center;
+            padding: 100px 20px;
+            text-align: center;
+            color: white;
+            border-radius: 0 0 30px 30px;
+        }
+
+        .banner h1 {
+            font-size: 44px;
+            margin-bottom: 16px;
+        }
+
+        .banner p {
+            font-size: 18px;
+            line-height: 1.6;
+            margin: 0 auto 28px;
+            max-width: 650px;
+        }
+
+        .botao {
+            display: inline-block;
+            background-color: white;
+            color: #ff4785;
+            text-decoration: none;
+            padding: 14px 28px;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: background-color 0.2s, transform 0.2s;
+        }
+
+        .botao:hover {
+            background-color: #ffe6ef;
+            transform: translateY(-3px);
+        }
+
+        .sobre {
+            max-width: 1050px;
+            margin: 50px auto;
+            padding: 38px 35px;
+            background-color: white;
+            text-align: center;
+            border-radius: 22px;
+            border: 2px solid #ffd6e5;
+            box-shadow: 0 5px 20px rgba(255, 133, 173, 0.12);
+        }
+
+        .sobre h2 {
+            color: #ff4785;
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .sobre p {
+            line-height: 1.8;
+            color: #6e555f;
+            font-size: 16px;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .produtos {
+            max-width: 1150px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .titulo-secao {
+            text-align: center;
+            color: #ff4785;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .subtitulo-secao {
+            text-align: center;
+            color: #8a6c77;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        .cards-container {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background-color: white;
+            width: 260px;
+            padding: 15px 15px 20px;
+            text-align: left;
+            border-radius: 20px;
+            border: 2px solid #ffe3ed;
+            box-shadow: 0 4px 18px rgba(255, 133, 173, 0.12);
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 24px rgba(255, 107, 157, 0.22);
+            border-color: #ffb3ce;
+        }
+
+        .card img {
+            width: 100%;
+            height: 175px;
+            object-fit: cover;
+            border-radius: 14px;
+            margin-bottom: 12px;
+        }
+
+        .etiqueta {
+            display: inline-block;
+            background-color: #ffe3ed;
+            color: #ff4785;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 4px 10px;
+            border-radius: 12px;
+            margin: 0 4px 8px;
+        }
+
+        .card h3 {
+            margin: 0 4px 8px;
+            color: #4a353d;
+            font-size: 18px;
+        }
+
+        .card p {
+            color: #7d626c;
+            line-height: 1.5;
+            min-height: 45px;
+            margin: 0 4px 14px;
+            font-size: 14px;
+        }
+
+        .preco {
+            color: #ff4785;
+            font-size: 17px;
+            font-weight: bold;
+            margin: 0 4px;
+            padding-top: 10px;
+            border-top: 1px dashed #ffd6e5;
+        }
+
+        .categorias {
+            background-color: #ffe6ef;
+            padding: 55px 20px;
+            text-align: center;
+            border-radius: 30px;
+            max-width: 1150px;
+            margin: 0 auto;
+        }
+
+        .categorias h2 {
+            color: #ff4785;
+            font-size: 28px;
+            margin-bottom: 25px;
+        }
+
+        .lista-categorias {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .categoria {
+            background-color: white;
+            color: #ff4785;
+            padding: 14px 24px;
+            border-radius: 30px;
+            font-weight: bold;
+            border: 2px solid #ffc2d8;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .categoria:hover {
+            background-color: #ff6b9d;
+            color: white;
+        }
+
+        .contato {
+            max-width: 600px;
+            margin: 60px auto;
+            padding: 35px;
+            background-color: white;
+            border-radius: 22px;
+            border: 2px solid #ffd6e5;
+            box-shadow: 0 5px 20px rgba(255, 133, 173, 0.12);
+        }
+
+        .contato h2 {
+            text-align: center;
+            color: #ff4785;
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .contato p {
+            text-align: center;
+            color: #7d626c;
+            line-height: 1.6;
+            margin-bottom: 23px;
+        }
+
+        .contato label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+            color: #ff4785;
+            font-size: 14px;
+        }
+
+        .contato input {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 16px;
+            border: 2px solid #ffd6e5;
+            background-color: #fff9fb;
+            border-radius: 14px;
+            font-size: 15px;
+            color: #4a353d;
+        }
+
+        .contato input:focus {
+            outline: none;
+            border-color: #ff6b9d;
+            background-color: white;
+        }
+
+        .contato input[type="submit"] {
+            background-color: #ff6b9d;
+            color: white;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .contato input[type="submit"]:hover {
+            background-color: #ff4785;
+        }
+
+        #rodape {
+            background-color: #ff6b9d;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+            border-radius: 25px 25px 0 0;
+        }
+
+        #rodape p {
+            margin: 7px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 700px) {
+            .navbar {
+                justify-content: center;
+            }
+
+            .menu {
+                justify-content: center;
+                gap: 14px;
+            }
+
+            .banner {
+                padding: 75px 20px;
+            }
+
+            .banner h1 {
+                font-size: 32px;
+            }
+
+            .banner p {
+                font-size: 16px;
+            }
+
+            .sobre, .categorias {
+                margin: 30px 15px;
+                padding: 28px 20px;
+            }
+
+            .contato {
+                margin: 40px 15px;
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header id="topo">
+        <div class="navbar">
+            <div class="logo">DAISO</div>
+
+            <ul class="menu">
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#sobre">Sobre a loja</a></li>
+                <li><a href="#produtos">Catálogo</a></li>
+                <li><a href="#categorias">Departamentos</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <section id="inicio" class="banner">
+            <h1>Um mundo fofo de novidades!</h1>
+            <p>Encontre produtos criativos, úteis e divertidos para deixar o seu dia a dia mais encantador.</p>
+            <a href="#produtos" class="botao">Conhecer catálogo</a>
+        </section>
+
+        <section id="sobre" class="sobre">
+            <h2>Bem-vindo à DAISO!</h2>
+            <p>
+                A DAISO é uma loja de variedades inspirada na cultura japonesa.
+                Aqui você encontra produtos fofos para casa, papelaria, organização,
+                decoração, beleza e muito mais. São diversas opções para deixar
+                sua rotina mais prática e divertida.
+            </p>
+        </section>
+
+        <section id="produtos" class="produtos">
+            <h2 class="titulo-secao">Catálogo de Produtos</h2>
+            <p class="subtitulo-secao">Confira nossos achadinhos japoneses em destaque:</p>
+
+            <div class="cards-container">
+
+                <div class="card">
+                    <img src="finepen.jpg" alt="Kit Canetas Pastel">
+                    <span class="etiqueta">Papelaria</span>
+                    <h3>Kit Canetas Pastel</h3>
+                    <p>Conjunto com canetas de ponta fina e personagens fofos para seus estudos.</p>
+                    <div class="preco">R$ 12,99</div>
+                </div>
+
+                <div class="card">
+                    <img src="notebook.jpg" alt="Caderno Sakura">
+                    <span class="etiqueta">Papelaria</span>
+                    <h3>Caderno Colegial Sakura</h3>
+                    <p>Capa ilustrada com flores de cerejeira e folhas decoradas.</p>
+                    <div class="preco">R$ 19,99</div>
+                </div>
+
+                <div class="card">
+                    <img src="light.jpg" alt="Mini Luminária LED">
+                    <span class="etiqueta">Decoração</span>
+                    <h3>Mini Luminária LED</h3>
+                    <p>Luz aconchegante em formato de lua para decorar a mesa ou o quarto.</p>
+                    <div class="preco">R$ 24,99</div>
+                </div>
+
+                <div class="card">
+                    <img src="plantpot.jpg" alt="Vasinho Decorativo">
+                    <span class="etiqueta">Decoração</span>
+                    <h3>Vasinho Decorativo</h3>
+                    <p>Vasinho de cerâmica com tulipas para trazer um toque alegre ao ambiente.</p>
+                    <div class="preco">R$ 14,99</div>
+                </div>
+
+                <div class="card">
+                    <img src="skincare.jpg" alt="Kit Cuidados Skincare">
+                    <span class="etiqueta">Beleza</span>
+                    <h3>Kit Cuidados Skincare</h3>
+                    <p>Acessórios macios e práticos para sua rotina diária de cuidados.</p>
+                    <div class="preco">R$ 11,99</div>
+                </div>
+
+                <div class="card">
+                    <img src="cesto.jpg" alt="Cesto Organizador Rosa">
+                    <span class="etiqueta">Organização</span>
+                    <h3>Cesto Organizador Rosa</h3>
+                    <p>Cesto xadrez com lacinho ideal para guardar maquiagens ou acessórios.</p>
+                    <div class="preco">R$ 9,99</div>
+                </div>
+
+                <div class="card">
+                    <img src="mug.jpg" alt="Caneca Cerâmica Pastel">
+                    <span class="etiqueta">Casa e Cozinha</span>
+                    <h3>Caneca Cerâmica Pastel</h3>
+                    <p>Caneca fofa de cerâmica perfeita para café, chá ou chocolate quente.</p>
+                    <div class="preco">R$ 17,99</div>
+                </div>
+
+                <div class="card">
+                    <img src="bentobox.jpg" alt="Marmita Bento Box">
+                    <span class="etiqueta">Casa e Cozinha</span>
+                    <h3>Marmita Bento Box</h3>
+                    <p>Pote com divisórias internas e trava segura para levar seus lanches.</p>
+                    <div class="preco">R$ 22,99</div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="categorias" class="categorias">
+            <h2>Encontre o que você procura</h2>
+
+            <div class="lista-categorias">
+                <div class="categoria">Casa e cozinha</div>
+                <div class="categoria">Papelaria</div>
+                <div class="categoria">Decoração</div>
+                <div class="categoria">Beleza</div>
+                <div class="categoria">Organização</div>
+            </div>
+        </section>
+
+        <section id="contato" class="contato">
+            <h2>Entre em contato</h2>
+            <p>Preencha os campos abaixo para receber novidades da nossa loja.</p>
+
+            <form action="#" method="post">
+                <label for="nome">Nome:</label>
+                <input type="text" id="nome" name="nome" placeholder="Digite seu nome" required>
+
+                <label for="email">E-mail:</label>
+                <input type="email" id="email" name="email" placeholder="Digite seu e-mail" required>
+
+                <input type="submit" value="Enviar">
+            </form>
+        </section>
+    </main>
+
+    <footer id="rodape">
+        <p><b>DAISO</b> - Loja de variedades japonesas</p>
+        <p>Site desenvolvido para atividade escolar de HTML e CSS.</p>
+        <p>&copy; 2026 - Todos os direitos reservados.</p>
+    </footer>
+
+</body>
+</html>
